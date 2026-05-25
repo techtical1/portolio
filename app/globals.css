@@ -578,110 +578,6 @@ img {
   transform: translateY(0);
 }
 
-/* ========== REVIEWS SECTION ========== */
-
-.reviews-section {
-  padding: var(--space-4xl) 0;
-  background: var(--bg-secondary);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
-.section-header {
-  text-align: center;
-  margin-bottom: var(--space-3xl);
-}
-
-.section-header h2 {
-  font-size: clamp(1.9rem, 4vw, 2.8rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  margin-bottom: var(--space-sm);
-  color: var(--text-primary);
-}
-
-.section-header h2 em {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  color: var(--signal-green-deep);
-}
-
-.section-header p {
-  color: var(--text-secondary);
-  font-size: 1rem;
-}
-
-.reviews-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: var(--space-xl);
-}
-
-.review-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: var(--space-xl);
-  transition: box-shadow var(--duration-normal) var(--ease-out),
-              border-color var(--duration-fast) var(--ease-out),
-              transform var(--duration-normal) var(--ease-out);
-}
-
-.review-card:hover {
-  border-color: var(--border-hover);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.07);
-  transform: translateY(-3px);
-}
-
-.review-stars {
-  display: flex;
-  gap: 2px;
-  margin-bottom: var(--space-md);
-  color: var(--signal-green-deep);
-  font-size: 0.9rem;
-}
-
-.review-text {
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-  line-height: 1.75;
-  margin-bottom: var(--space-lg);
-  font-style: italic;
-}
-
-.review-author {
-  display: flex;
-  align-items: center;
-  gap: var(--space-md);
-}
-
-.review-avatar {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 0.8rem;
-  color: var(--signal-green-deep);
-  flex-shrink: 0;
-  overflow: hidden;
-}
-
-.review-author-info h4 {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.review-author-info p {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
 
 /* ========== PROJECT DETAIL PAGE (dp-*) ========== */
 
@@ -1204,10 +1100,6 @@ img {
 
   .project-card-title {
     font-size: 1rem;
-  }
-
-  .reviews-grid {
-    grid-template-columns: 1fr;
   }
 
   .detail-meta {
