@@ -28,8 +28,6 @@ export default defineConfig({
             S.divider(),
             // Projects
             S.documentTypeListItem("project").title("Projects"),
-            // Reviews
-            S.documentTypeListItem("review").title("Client Reviews"),
           ]),
     }),
   ],

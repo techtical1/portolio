@@ -33,16 +33,6 @@ export interface Project {
   publishedAt: string;
 }
 
-export interface Review {
-  _id: string;
-  clientName: string;
-  clientRole: string;
-  company: string;
-  reviewText: string;
-  rating: number;
-  avatar?: any;
-}
-
 export interface SiteSettings {
   _id: string;
   title: string;
@@ -97,14 +87,6 @@ export async function getProjectBySlug(slug: string): Promise<Project | null> {
   return sanityClient.fetch(
     `*[_type == "project" && slug.current == $slug][0] { ${projectFields} }`,
     { slug }
-  );
-}
-
-export async function getAllReviews(): Promise<Review[]> {
-  return sanityClient.fetch(
-    `*[_type == "review"] | order(_createdAt desc) {
-      _id, clientName, clientRole, company, reviewText, rating, avatar
-    }`
   );
 }
 

@@ -1,17 +1,14 @@
-import { getAllProjects, getAllReviews, getSiteSettings } from "@/lib/queries";
+import { getAllProjects, getSiteSettings } from "@/lib/queries";
 import ProjectGrid from "@/components/ProjectGrid";
-import ReviewCard from "@/components/ReviewCard";
 
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const [projects, reviews, settings] = await Promise.all([
+  const [projects, settings] = await Promise.all([
     getAllProjects(),
-    getAllReviews(),
     getSiteSettings(),
   ]);
 
-  // Derive unique filter lists from live project data
   const categories = Array.from(new Set(projects.flatMap((p) => p.services ?? [])));
   const industries = Array.from(
     new Set(projects.flatMap((p) => p.industries ?? []).filter(Boolean))
@@ -41,29 +38,9 @@ export default async function HomePage() {
       <section id="projects" className="site-container">
         <div className="section-eyebrow">
           <span className="section-eyebrow-label">Selected Work</span>
-          <span className="section-eyebrow-line" />
         </div>
         <ProjectGrid projects={projects} categories={categories} industries={industries} />
       </section>
-
-      {/* ===== REVIEWS ===== */}
-      {reviews.length > 0 && (
-        <section id="reviews" className="reviews-section">
-          <div className="site-container">
-            <div className="section-header">
-              <h2>
-                Client <em>Reviews</em>
-              </h2>
-              <p>What our partners say about working with us</p>
-            </div>
-            <div className="reviews-grid">
-              {reviews.map((review) => (
-                <ReviewCard key={review._id} review={review} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
     </>
   );
 }
