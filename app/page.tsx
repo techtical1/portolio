@@ -1,9 +1,7 @@
 import { getAllProjects, getAllReviews, getSiteSettings } from "@/lib/queries";
-import { urlFor } from "@/lib/sanity";
 import ProjectGrid from "@/components/ProjectGrid";
 import ReviewCard from "@/components/ReviewCard";
 
-// Revalidate every 60 seconds so Sanity updates show quickly
 export const revalidate = 60;
 
 export default async function HomePage() {
@@ -13,8 +11,11 @@ export default async function HomePage() {
     getSiteSettings(),
   ]);
 
-  // Extract unique categories from actual projects
-  const categories = Array.from(new Set(projects.map((p) => p.category)));
+  // Derive unique filter lists from live project data
+  const categories = Array.from(new Set(projects.flatMap((p) => p.services ?? [])));
+  const industries = Array.from(
+    new Set(projects.flatMap((p) => p.industries ?? []).filter(Boolean))
+  );
 
   return (
     <>
@@ -38,7 +39,11 @@ export default async function HomePage() {
 
       {/* ===== PROJECTS ===== */}
       <section id="projects" className="site-container">
-        <ProjectGrid projects={projects} categories={categories} />
+        <div className="section-eyebrow">
+          <span className="section-eyebrow-label">Selected Work</span>
+          <span className="section-eyebrow-line" />
+        </div>
+        <ProjectGrid projects={projects} categories={categories} industries={industries} />
       </section>
 
       {/* ===== REVIEWS ===== */}

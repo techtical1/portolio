@@ -1,20 +1,34 @@
 import { sanityClient } from "./sanity";
 
-// Types
+// ── Types ────────────────────────────────────────────────────────────────────
+
 export interface Project {
   _id: string;
   title: string;
   slug: string;
-  shortDescription: string;
-  fullDescription: string;
-  category: string;
-  thumbnail: any;
-  images: any[];
+  tagline: string;
+  description: string;
+  heroImage: any;
+  heroVideo?: string;
   liveUrl?: string;
-  techStack: string[];
-  clientName?: string;
-  clientReview?: string;
-  clientRole?: string;
+  services: string[];
+  industries?: string[];
+  model?: string;
+  challenge?: string;
+  whatWeDid?: string[];
+  recognition?: string[];
+  images: Array<{
+    _key?: string;
+    asset: any;
+    caption?: string;
+    altText?: string;
+  }>;
+  galleryVideo?: string;
+  credits?: Array<{
+    _key?: string;
+    role: string;
+    names: string[];
+  }>;
   featured: boolean;
   publishedAt: string;
 }
@@ -43,34 +57,39 @@ export interface SiteSettings {
   };
 }
 
-// Queries
+// ── GROQ fragment ─────────────────────────────────────────────────────────────
+// coalesce() handles backward-compat: old projects used different field names.
+
 const projectFields = `
   _id,
   title,
   "slug": slug.current,
-  shortDescription,
-  fullDescription,
-  category,
-  thumbnail,
-  images,
+  "tagline":     coalesce(tagline, shortDescription, ""),
+  "description": coalesce(description, fullDescription, shortDescription, ""),
+  "heroImage":   coalesce(heroImage, thumbnail),
+  heroVideo,
   liveUrl,
-  techStack,
-  clientName,
-  clientReview,
-  clientRole,
+  "services":   coalesce(services,   select(defined(category)  => [category],  [])),
+  "industries": coalesce(industries, select(defined(industry)  => [industry],  [])),
+  model,
+  challenge,
+  whatWeDid,
+  recognition,
+  images[] {
+    ...,
+    "altText": coalesce(altText, caption, "")
+  },
+  galleryVideo,
+  credits[] { role, names },
   featured,
   publishedAt
 `;
 
+// ── Queries ───────────────────────────────────────────────────────────────────
+
 export async function getAllProjects(): Promise<Project[]> {
   return sanityClient.fetch(
-    `*[_type == "project"] | order(publishedAt desc) { ${projectFields} }`
-  );
-}
-
-export async function getFeaturedProjects(): Promise<Project[]> {
-  return sanityClient.fetch(
-    `*[_type == "project" && featured == true] | order(publishedAt desc) { ${projectFields} }`
+    `*[_type == "project"] | order(featured desc, publishedAt desc) { ${projectFields} }`
   );
 }
 
@@ -78,19 +97,6 @@ export async function getProjectBySlug(slug: string): Promise<Project | null> {
   return sanityClient.fetch(
     `*[_type == "project" && slug.current == $slug][0] { ${projectFields} }`,
     { slug }
-  );
-}
-
-export async function getCategories(): Promise<string[]> {
-  return sanityClient.fetch(
-    `array::unique(*[_type == "project"].category)`
-  );
-}
-
-export async function getProjectsByCategory(category: string): Promise<Project[]> {
-  return sanityClient.fetch(
-    `*[_type == "project" && category == $category] | order(publishedAt desc) { ${projectFields} }`,
-    { category }
   );
 }
 

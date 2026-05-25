@@ -5,8 +5,7 @@
   "scripts": {
     "dev": "sanity dev",
     "build": "sanity build",
-    "deploy": "sanity deploy",
-    
+    "deploy": "sanity deploy"
   },
   "dependencies": {
     "sanity": "^3.37.0",
